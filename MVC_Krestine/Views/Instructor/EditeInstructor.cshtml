@@ -1,0 +1,144 @@
+﻿@model MVC_Krestine.Models.Instructor
+
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                    <div class="row g-0">
+
+                        <div
+                            class="col-md-4 bg-dark bg-gradient d-none d-md-flex align-items-center justify-content-center p-5 text-white text-center">
+                            <div>
+                                <div class="mb-4">
+                                    <img src="/images/@Model.ImageUrl" onerror="this.src='/images/default-avatar.png'"
+                                        class="rounded-circle border border-4 border-primary shadow"
+                                        style="width: 120px; height: 120px; object-fit: cover;" />
+                                </div>
+                                <i class="bi bi-pencil-square mb-2"></i>
+                                <h3 class="fw-bold">Edit Profile</h3>
+                                <p class="opacity-75 small">ID: #@Model.Id</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 bg-white p-4 p-md-5">
+                            <div class="mb-4">
+                                <h2 class="fw-bold text-dark">Instructor Details</h2>
+                                <p class="text-muted small">Update the fields below to modify professional records.</p>
+                            </div>
+
+                            <form asp-controller="Instructor" asp-action="SaveEdite" method="post">
+                                <input type="hidden" asp-for="Id" />
+
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <div class="form-floating">
+                                            <input asp-for="Name" class="form-control border-0 bg-light"
+                                                placeholder="Name" style="border-radius: 10px;" />
+                                            <label asp-for="Name"><i class="bi bi-person me-2"></i>Full Name</label>
+                                            <span asp-validation-for="Name" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <div class="form-floating">
+                                            <input asp-for="ImageUrl" class="form-control border-0 bg-light"
+                                                placeholder="Image URL" style="border-radius: 10px;" />
+                                            <label asp-for="ImageUrl"><i class="bi bi-image me-2"></i>Profile Image
+                                                Filename</label>
+                                            <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-7 mb-3">
+                                        <div class="form-floating">
+                                            <input asp-for="Address" class="form-control border-0 bg-light"
+                                                placeholder="Address" style="border-radius: 10px;" />
+                                            <label asp-for="Address"><i class="bi bi-geo-alt me-2"></i>Work
+                                                Address</label>
+                                            <span asp-validation-for="Address" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-5 mb-3">
+                                        <div class="form-floating">
+                                            <input asp-for="Salary" type="number" class="form-control border-0 bg-light"
+                                                placeholder="Salary" style="border-radius: 10px;" />
+                                            <label asp-for="Salary"><i class="bi bi-cash-stack me-2"></i>Salary
+                                                (EGP)</label>
+                                            <span asp-validation-for="Salary" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-floating">
+                                            <select asp-for="DepartmentId" asp-items="ViewBag.Departments"
+                                                class="form-select border-0 bg-light" style="border-radius: 10px;">
+                                                <option value="">-- Department --</option>
+                                            </select>
+                                            <label asp-for="DepartmentId">Department</label>
+                                            <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-4">
+                                        <div class="form-floating">
+                                            <select asp-for="CourseId" asp-items="ViewBag.Courses"
+                                                class="form-select border-0 bg-light" style="border-radius: 10px;">
+                                                <option value="">-- Assigned Course --</option>
+                                            </select>
+                                            <label asp-for="CourseId">Primary Course</label>
+                                            <span asp-validation-for="CourseId" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm"
+                                        style="border-radius: 12px;">
+                                        Save Changes
+                                    </button>
+                                    <a asp-action="Index" class="btn btn-light btn-lg px-4"
+                                        style="border-radius: 12px;">Cancel</a>
+                                </div>
+                            </form>
+
+                            <div class="mt-5 pt-4 border-top">
+                                <p class="text-danger fw-bold small text-uppercase mb-3" style="letter-spacing: 1px;">
+                                    Danger Zone</p>
+                                <div
+                                    class="p-3 border border-danger border-opacity-25 rounded-3 bg-danger bg-opacity-10 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Remove Instructor</h6>
+                                        <small class="text-muted">Deleting @Model.Name cannot be undone.</small>
+                                    </div>
+                                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                                        onsubmit="return confirm('Are you sure you want to permanently delete @Model.Name?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm px-4">Delete
+                                            Permanently</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .form-control:focus,
+
+    .form-select:focus {
+
+        background-color: #fff !important;
+
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+
+        border: 1px solid #0d6efd !important;
+
+    }
+</style>

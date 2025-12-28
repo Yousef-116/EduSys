@@ -1,0 +1,93 @@
+﻿@model List<MVC_Krestine.Models.Instructor>
+<section class="">
+    @* <div class="container px-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bolder">Our Instructors</h2>
+            <a class="btn btn-primary btn-lg px-4 me-sm-3" asp-action="AddInstructor" asp-controller="Instructor">Add
+                Instructor</a>
+            <p class="lead fw-normal text-muted mb-0">Meet our experienced instructors</p>
+        </div>
+    </div> *@
+    <div class="container px-5 mt-5 mb-4">
+
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between border-bottom pb-4 ">
+            <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill mb-2 px-3">Faculty Members</span>
+                <h1 class="fw-bold text-dark mb-1">Our Instructors</h1>
+                <p class="lead mb-0 text-muted" style="font-size: 1.1rem;">
+                    Manage and meet our team of world-class educators.
+                </p>
+            </div>
+            <div class="mt-3 mt-md-0">
+                <a class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center"
+                    asp-action="AddInstructor" asp-controller="Instructor">
+                    <i class="bi bi-person-plus-fill me-2"></i>
+                    <span>Add New Instructor</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="container py-5">
+        <div class="row g-4">
+
+            @foreach (var instructor in Model)
+            {
+                //<div class="col-md-4">
+                <div class="col-12 col-md-8 mx-auto">
+                    <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 15px; min-height: 280px;">
+                        <div class="d-flex flex-column flex-md-row align-items-stretch h-100">
+
+                            <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+                                <div>
+                                    <h4 class="fw-bold mb-1" style="letter-spacing: -0.5px;">@instructor.Name</h4>
+                                    <p class="text-muted small d-flex align-items-center mb-3">
+                                        <i class="bi bi-geo-alt me-1"></i> @instructor.Address
+                                    </p>
+
+                                    <div class="mb-3">
+                                        <span
+                                            class="badge bg-light text-primary border border-primary-subtle rounded-pill px-3">
+                                            <i class="bi bi-building me-1"></i> @(instructor.Department?.Name ?? "No                                   Department")
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <div class="p-3 bg-light rounded-3">
+                                        <p class="mb-1 small text-uppercase fw-semibold text-muted"
+                                            style="font-size: 0.75rem;">
+                                            Assigned Course
+                                        </p>
+                                        <p class="mb-2 fw-bold text-dark">
+                                            @instructor.Course?.Title
+                                        </p>
+                                        <div class="d-flex justify-content-between align-items-center mt-3">
+                                            <span class="text-muted small">Monthly Salary</span>
+                                            <span class="fs-5 fw-bold text-success">
+                                                @instructor.Salary <small class="fw-normal"
+                                                    style="font-size: 0.8rem;">EGP</small>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 position-relative">
+                                <img src="/images/@instructor.ImageUrl" alt="@instructor.Name" class="img-fluid h-100 w-100"
+                                    style="object-fit: cover; min-height: 250px;" />
+                                <a class="btn btn-light btn-sm position-absolute top-0 end-0 m-3 shadow-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 35px; height: 35px;" asp-controller="instructor" asp-action="Edite"
+                                    asp-route-id="@instructor.Id" title="Edit">
+                                    <i class="bi bi-pencil-square text-primary"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,17 @@
+﻿@model MVC_Krestine.Models.Product
+<div class="card" style="width: 18rem;">
+    <img src="/images/@Model.imageUrl" class="card-img-top mx-auto d-block" style="width: auto; height: 150px;"
+        alt="Product image">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">@Model.Description</p>
+        <p class="card-text">@Model.Price</p>
+        <p class="card-text">@ViewData["msg"]</p>
+        <p class="card-text">@ViewData[index: "number"]</p>
+        <p class="card-text">@ViewData["date"]</p>
+
+        hello wolrd jdlskjf
+
+    </div>
+</div>
+<a href="/Product/GetAllProducts" class="btn btn-primary">Show all products</a>

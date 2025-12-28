@@ -1,0 +1,17 @@
+﻿@model List<Product>
+<div class="card-group">
+    @foreach (var p in Model)
+    {
+        <div class="card" style="width: 18rem;">
+            <img src="/images/@p.imageUrl" class="card-img-top mx-auto d-block" style="width: auto; height: 150px;"
+                alt="Product image">
+            <div class="card-body">
+                <h5 class="card-title">@p.Name</h5>
+                <p class="card-text">@p.Description</p>
+                <p class="card-text">@p.Price</p>
+
+                <a href="/Product/Details/@p.Id" class="btn btn-primary">Show all product Details</a>
+            </div>
+        </div>
+    }
+</div>

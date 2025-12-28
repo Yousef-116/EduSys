@@ -1,0 +1,100 @@
+﻿@model IEnumerable<MVC_Krestine.Models.Trainee>
+
+<section>
+    <div class="container px-5 ">
+
+        <div class="container px-5 mt-4 mb-4">
+            <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between border-bottom pb-4">
+                <div>
+                    <span class="badge bg-success-subtle text-success rounded-pill mb-2 px-3 fw-bold">
+                        <i class="bi bi-mortarboard-fill me-1"></i> Student Roster
+                    </span>
+
+                    <h1 class="fw-bold text-dark mb-1">Our Trainees</h1>
+
+                    <p class="lead mb-0 text-muted" style="font-size: 1.1rem;">
+                        Browse, manage, and track the progress of your active students.
+                    </p>
+                </div>
+
+                <div class="mt-3 mt-md-0">
+                    <a class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center"
+                        asp-action="AddTrainee" asp-controller="Trainee">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        <span>Register New Trainee</span>
+                    </a>
+                </div>
+            </div>
+        </div> <!-- Cards -->
+        <div class="row gx-5">
+
+            @if (Model == null || !Model.Any())
+            {
+                <p class="text-center">No trainees found.</p>
+            }
+            else
+            {
+                @foreach (var trainee in Model)
+                {
+                    <div class="col-lg-4 mb-5">
+                        <div class="card h-100 shadow-sm border-0 transition-hover"
+                            style="border-radius: 1.25rem; overflow: hidden;">
+
+                            <div class="position-relative">
+                                <img class="card-img-top" src="/images/@trainee.ImageUrl" alt="Trainee image"
+                                    style="height: 300px; object-fit: cover;" />
+
+                                <a class="btn btn-light btn-sm position-absolute top-0 end-0 m-3 shadow-sm rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 35px; height: 35px;" asp-controller="Trainee" asp-action="Edite"
+                                    asp-route-id="@trainee.Id" title="Edit">
+                                    <i class="bi bi-pencil-square text-primary"></i>
+                                </a>
+                            </div>
+
+                            <div class="card-body p-4 d-flex flex-column">
+
+                                <div class="mb-2">
+                                    <span
+                                        class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-semibold"
+                                        style="font-size: 0.75rem;">
+                                        <i class="bi bi-tag me-1"></i> @(trainee.Department?.Name ?? "No Department")
+                                    </span>
+                                </div>
+
+                                <div class="flex-grow-1 mt-2">
+                                    <h5 class="fw-bold text-dark mb-2">@trainee.Name</h5>
+                                    <p class="text-muted mb-4" style="font-size: 0.9rem; line-height: 1.6;">
+                                        <i class="bi bi-geo-alt me-1"></i> @trainee.Address
+                                    </p>
+                                </div>
+
+                                <div class="pt-3 border-top d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                                        <span class="small text-uppercase fw-bold text-muted"
+                                            style="letter-spacing: 1px; font-size: 0.7rem;">Active Trainee</span>
+                                    </div>
+
+                                    @* <a href="#" class="btn btn-link btn-sm text-decoration-none fw-bold p-0">View Profile →</a> *@
+                                                                                                                                                                        </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        /* Subtle hover effect to make it feel interactive */
+                        .transition-hover {
+                            transition: transform 0.3s ease, box-shadow 0.3s ease;
+                        }
+
+                        .transition-hover:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .1) !important;
+                        }
+                    </style>
+                }
+            }
+
+        </div>
+    </div>
+</section>
