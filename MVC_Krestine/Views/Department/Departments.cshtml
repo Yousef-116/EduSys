@@ -10,10 +10,11 @@
             </p>
         </div>
         <div class="mt-3 mt-md-0">
-            @* <a class="btn btn-secondary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center">
+            <a class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center" asp-action="AddDept"
+                asp-controller="Department">
                 <i class="bi bi-plus-circle-fill me-2"></i>
                 <span>Add Department</span>
-            </a> *@
+            </a>
         </div>
     </div>
 </div>
@@ -23,7 +24,16 @@
         @foreach (var department in Model)
         {
             <div class="col-lg-4 col-md-6 mb-4">
-                <div class="department-card shadow-sm p-4 bg-white rounded h-100">
+                <div class="department-card shadow-sm p-4 bg-white rounded h-100 position-relative">
+
+                    <div class="position-absolute" style="top: 15px; right: 15px; z-index: 5;">
+                        <a asp-action="EditDept" asp-route-id="@department.Id"
+                            class="btn btn-light btn-sm rounded-circle shadow-sm border edit-btn-hover"
+                            title="Edit Department">
+                            <i class="bi bi-pencil-fill text-primary"></i>
+                        </a>
+                    </div>
+
                     <div class="icon-container mb-3">
                         <i class="bi bi-diagram-3-fill"></i>
                     </div>
@@ -107,5 +117,34 @@
     .department-card .stretched-link {
         font-size: 0.9rem;
         letter-spacing: 0.5px;
+    }
+
+    /* Ensure the edit button stays above the stretched link */
+    .edit-btn-hover {
+        position: relative;
+        /* This is key to bypass stretched-link */
+        z-index: 10;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        opacity: 0.6;
+        /* Subtle when not hovering */
+    }
+
+    .department-card:hover .edit-btn-hover {
+        opacity: 1;
+        background-color: #fff;
+        transform: scale(1.1);
+    }
+
+    .edit-btn-hover:hover {
+        background-color: #0d6efd !important;
+    }
+
+    .edit-btn-hover:hover i {
+        color: white !important;
     }
 </style>

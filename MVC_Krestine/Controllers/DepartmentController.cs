@@ -33,22 +33,67 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department/Create
-        public IActionResult Create()
+        public IActionResult AddDept()
         {
-            return View();
+            return View("AddDept");
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(Department department)
+        public IActionResult SaveData(Department dept)
         {
             if (ModelState.IsValid)
             {
-                // Logic to save to DB
-                _db.Departments.Add(department);
+                // Your logic to save to Database goes here
+                _db.Departments.Add(dept);
+                _db.SaveChanges();
+
                 return RedirectToAction(nameof(Index));
             }
-            return View(department);
+            return View("AddDept", dept);
         }
+
+        // GET: Department/Edit/5
+        public IActionResult EditDept(int id)
+        {
+            var dept = _db.Departments.FirstOrDefault(d => d.Id == id);
+            if (dept == null)
+            {
+                return NotFound();
+            }
+            return View("EditeDept", dept);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateDept(Department dept)
+        {
+            if (ModelState.IsValid)
+            {
+                // Your logic to update the Database goes here
+                _db.Departments.Update(dept);
+                _db.SaveChanges();
+
+                return RedirectToAction(nameof(Index));
+            }
+            return View("EditeDept", dept);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Delete(int id)
+        {
+            var dept = _db.Departments.Find(id);
+
+            if (dept == null)
+                return NotFound();
+
+            _db.Departments.Remove(dept);
+            _db.SaveChanges();
+
+            return RedirectToAction("Index");
+        }
+
+
     }
 }
