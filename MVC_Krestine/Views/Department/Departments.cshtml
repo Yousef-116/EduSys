@@ -1,0 +1,111 @@
+﻿@model IEnumerable<MVC_Krestine.Models.Department>
+
+<div class="container px-5 mt-5 mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between border-bottom pb-4 ">
+        <div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill mb-2 px-3">Academic Structure</span>
+            <h1 class="fw-bold text-dark mb-1">Our Departments</h1>
+            <p class="lead mb-0 text-muted" style="font-size: 1.1rem;">
+                Manage the core pillars of our university ecosystem.
+            </p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            @* <a class="btn btn-secondary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center">
+                <i class="bi bi-plus-circle-fill me-2"></i>
+                <span>Add Department</span>
+            </a> *@
+        </div>
+    </div>
+</div>
+
+<div class="container px-5 ">
+    <div class="row gx-5">
+        @foreach (var department in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="department-card shadow-sm p-4 bg-white rounded h-100">
+                    <div class="icon-container mb-3">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+
+                    <h3 class="fw-bold text-dark">@department.Name</h3>
+
+                    <div class="mb-3">
+                        <span class="badge bg-light text-secondary border">
+                            <i class="bi bi-person-workspace me-1"></i> Manager: @department.Manager
+                        </span>
+                    </div>
+
+                    <p class="text-muted small">
+                        @(department.discription?.Length > 200 ? department.discription.Substring(0, 200) + "..." :
+                                            department.discription)
+                    </p>
+
+                    <div class="mt-auto pt-3">
+                        @* <a asp-action="Details" asp-route-id="@department.Id"
+                            class="stretched-link text-decoration-none fw-bold text-primary">
+                            View Logistics <i class="bi bi-chevron-right ms-1"></i>
+                        </a> *@
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+</div>
+
+<style>
+    /* Base Card Style */
+    .department-card {
+        position: relative;
+        overflow: hidden;
+        /* Ensures the blue line stays inside the rounded corners */
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* The "Hidden" Blue Line on the left */
+    .department-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        /* Thickness of the line */
+        height: 0%;
+        /* Start at 0 height for animation */
+        background-color: #0d6efd;
+        transition: height 0.3s ease;
+    }
+
+    /* Hover States */
+    .department-card:hover {
+        transform: translateY(-8px);
+        /* Card lifts up */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+        border-color: rgba(13, 110, 253, 0.2);
+    }
+
+    /* Make the blue line grow to 100% on hover */
+    .department-card:hover::before {
+        height: 100%;
+    }
+
+    /* Icon Animation */
+    .icon-container i {
+        font-size: 2.5rem;
+        color: #6c757d;
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .department-card:hover .icon-container i {
+        color: #0d6efd;
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    /* Link Styling */
+    .department-card .stretched-link {
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+    }
+</style>

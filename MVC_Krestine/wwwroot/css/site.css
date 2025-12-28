@@ -8,7 +8,11 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
@@ -21,11 +25,70 @@ body {
   margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
   text-align: start;
+}
+
+
+
+
+/* Base Card Style */
+.department-card {
+  position: relative;
+  overflow: hidden;
+  /* Ensures the blue line stays inside the rounded corners */
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* The "Hidden" Blue Line on the left */
+.department-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  /* Thickness of the line */
+  height: 0%;
+  /* Start at 0 height for animation */
+  background-color: #0d6efd;
+  transition: height 0.3s ease;
+}
+
+/* Hover States */
+.department-card:hover {
+  transform: translateY(-8px);
+  /* Card lifts up */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+  border-color: rgba(13, 110, 253, 0.2);
+}
+
+/* Make the blue line grow to 100% on hover */
+.department-card:hover::before {
+  height: 100%;
+}
+
+/* Icon Animation */
+.icon-container i {
+  font-size: 2.5rem;
+  color: #6c757d;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.department-card:hover .icon-container i {
+  color: #0d6efd;
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* Link Styling */
+.department-card .stretched-link {
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
 }

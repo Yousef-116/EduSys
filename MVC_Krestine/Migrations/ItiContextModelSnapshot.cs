@@ -94,6 +94,10 @@ namespace MVC_Krestine.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("discription")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.HasKey("Id");
 
                     b.ToTable("Departments");
@@ -109,7 +113,8 @@ namespace MVC_Krestine.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
@@ -123,7 +128,8 @@ namespace MVC_Krestine.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(25)
+                        .HasColumnType("varchar(25)");
 
                     b.Property<int>("Salary")
                         .HasColumnType("int");
@@ -146,7 +152,9 @@ namespace MVC_Krestine.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
-                        .HasColumnType("longtext");
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<int>("DepartmentId")
                         .HasColumnType("int");
@@ -155,11 +163,13 @@ namespace MVC_Krestine.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ImageUrl")
+                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(25)
+                        .HasColumnType("varchar(25)");
 
                     b.HasKey("Id");
 
