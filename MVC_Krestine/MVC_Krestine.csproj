@@ -16,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Views\Course\" />
     <Folder Include="Views\Instructor\" />
     <Folder Include="Views\Trainee\" />
   </ItemGroup>
