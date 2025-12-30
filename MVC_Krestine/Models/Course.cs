@@ -24,6 +24,7 @@ public class Course
     [Range(1, 20, ErrorMessage = "Hours must be between 1 and 20")]
     public int Hours { get; set; }
 
+    // --------------------------- Key Relations --------------------------
     //[ForeignKey("Department")]
     [Required(ErrorMessage = "Please select a department")]
     public int? DepartmentId { get; set; }

@@ -35,9 +35,9 @@ public class Trainee
     [Range(1, 10, ErrorMessage = "Grade must be between 1 and 10")]
     public int? Grade { get; set; }
 
+    // --------------------------- Key Relations --------------------------
     [Required(ErrorMessage = "Please select a department")]
     public int? DepartmentId { get; set; }
-
     public Department? Department { get; set; }
 
     // [DisplayName("Department")]

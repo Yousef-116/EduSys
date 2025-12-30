@@ -11,10 +11,10 @@ public class Department
     [Required]
     [UniqueValue]
     [MaxLength(50)]
-    public string Name { get; set; }
+    public string? Name { get; set; }
     [Required]
     [UniqueValue]
     [MaxLength(50)]
     [MinLength(3)]
-    public string Manager { get; set; }
+    public string? Manager { get; set; }
 }

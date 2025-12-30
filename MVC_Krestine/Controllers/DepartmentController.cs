@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MVC_Krestine.Models;
+using MVC_Krestine.Repository;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,24 +8,25 @@ namespace MVC_Krestine.Controllers
 {
     public class DepartmentController : Controller
     {
-        private readonly ItiContext _db;
+        //        private readonly ItiContext _db;
+        private readonly DepartmentRepository departmentRepository;
 
-        public DepartmentController(ItiContext db)
+        public DepartmentController(DepartmentRepository DR)
         {
-            _db = db;
+            departmentRepository = DR;
         }
 
         // GET: Department
         public IActionResult Index()
         {
             // In a real app: return View(_context.Departments.ToList());
-            return View("Departments", _db.Departments.ToList());
+            return View("Departments", departmentRepository.GetAll());
         }
 
         // GET: Department/Details/5
         public IActionResult Details(int id)
         {
-            var dept = _db.Departments.FirstOrDefault(d => d.Id == id);
+            var dept = departmentRepository.GetById(id);
             if (dept == null)
             {
                 return NotFound();
@@ -45,9 +47,8 @@ namespace MVC_Krestine.Controllers
             if (ModelState.IsValid)
             {
                 // Your logic to save to Database goes here
-                _db.Departments.Add(dept);
-                _db.SaveChanges();
-
+                departmentRepository.Add(dept);
+                departmentRepository.Save();
                 return RedirectToAction(nameof(Index));
             }
             return View("AddDept", dept);
@@ -56,7 +57,7 @@ namespace MVC_Krestine.Controllers
         // GET: Department/Edit/5
         public IActionResult EditDept(int id)
         {
-            var dept = _db.Departments.FirstOrDefault(d => d.Id == id);
+            var dept = departmentRepository.GetById(id);
             if (dept == null)
             {
                 return NotFound();
@@ -71,9 +72,8 @@ namespace MVC_Krestine.Controllers
             if (ModelState.IsValid)
             {
                 // Your logic to update the Database goes here
-                _db.Departments.Update(dept);
-                _db.SaveChanges();
-
+                departmentRepository.Update(dept);
+                departmentRepository.Save();
                 return RedirectToAction(nameof(Index));
             }
             return View("EditeDept", dept);
@@ -83,14 +83,8 @@ namespace MVC_Krestine.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
-            var dept = _db.Departments.Find(id);
-
-            if (dept == null)
-                return NotFound();
-
-            _db.Departments.Remove(dept);
-            _db.SaveChanges();
-
+            departmentRepository.Delete(id);
+            departmentRepository.Save();
             return RedirectToAction("Index");
         }
 

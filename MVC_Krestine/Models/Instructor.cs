@@ -13,7 +13,7 @@ public class Instructor
     [MaxLength(25, ErrorMessage = "Name cannot exceed 25 characters")]
     [MinLength(3, ErrorMessage = "Name must be at least 3 characters long")]
     [UniqueValue(ErrorMessage = "This name is already taken!")]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     [DisplayName("Image URL")]
     [Required(ErrorMessage = "Image URL is required")]
@@ -30,6 +30,7 @@ public class Instructor
     [Range(5000, 1000000, ErrorMessage = "Salary must be between 5000 and 1000000")]
     public int Salary { get; set; }
 
+    // --------------------------- Key Relations --------------------------
     //[ForeignKey("Department")]
     [Required(ErrorMessage = "Please select a department")]
     public int? DepartmentId { get; set; }

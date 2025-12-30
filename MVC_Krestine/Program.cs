@@ -1,22 +1,35 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_Krestine.Models;
+using MVC_Krestine.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// builder.Services.AddDbContext<ItiContext>(options =>
+//     options.UseMySql(
+//         builder.Configuration.GetConnectionString("DefaultConnection"),
+//         ServerVersion.AutoDetect(
+//             builder.Configuration.GetConnectionString("DefaultConnection")
+//         )
+//     )
+// );
 builder.Services.AddDbContext<ItiContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     options.UseMySql(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        ServerVersion.AutoDetect(
-            builder.Configuration.GetConnectionString("DefaultConnection")
-        )
-    )
-);
+        connectionString,
+        ServerVersion.AutoDetect(connectionString) // Auto-detect MySQL version
+    );
+});
 
+// Add this after AddDbContext
+builder.Services.AddScoped<TraineeRepository>();
+builder.Services.AddScoped<DepartmentRepository>();
 
-
+// Or if you have an interface:
+// builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

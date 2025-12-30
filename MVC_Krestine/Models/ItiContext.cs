@@ -11,10 +11,26 @@ public class ItiContext : DbContext   // PascalCase
     public DbSet<Course> Courses { get; set; }
     public DbSet<CrsResult> CrsResults { get; set; }
 
-    public ItiContext(DbContextOptions<ItiContext> options)
-            : base(options)
+    // public ItiContext() : base()
+    // {
+    // }
+    public ItiContext(DbContextOptions<ItiContext> options) : base(options)
     {
     }
+
+    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    // {
+    //     if (!optionsBuilder.IsConfigured)
+    //     {
+    //         // For MySQL using Pomelo provider
+    //         optionsBuilder.UseMySql("your_connection_string_here",
+    //             ServerVersion.AutoDetect("your_connection_string_here"));
+    //     }
+    // }
+    // public ItiContext(DbContextOptions<ItiContext> options)
+    //         : base(options)
+    // {
+    // }
 
 }
 
