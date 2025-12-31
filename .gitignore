@@ -1,0 +1,57 @@
+## Build results
+bin/
+obj/
+out/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## ASP.NET Core
+appsettings.Development.json
+appsettings.Local.json
+
+## Logs
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## NuGet
+packages/
+*.nupkg
+*.snupkg
+
+## EF Core
+Migrations/*.Designer.cs
+Migrations/*.csproj
+__EFMigrationsHistory
+
+## Secrets
+secrets.json
+*.pfx
+*.key
+
+## Publish output
+publish/
+wwwroot/lib/
+
+## Node (if used)
+node_modules/
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Temp files
+*.tmp
+*.temp
