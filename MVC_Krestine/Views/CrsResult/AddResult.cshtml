@@ -1,0 +1,93 @@
+﻿@model MVC_Krestine.Models.CrsResult
+
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+                    <div class="card-body p-5">
+
+                        <div class="text-center mb-4">
+                            <div class="bg-success-subtle text-success d-inline-block p-3 rounded-circle mb-3">
+                                <i class="bi bi-journal-plus" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h2 class="fw-bold text-dark">Add Course Result</h2>
+                            <p class="text-muted">Recording score for <span
+                                    class="text-primary fw-bold">@ViewBag.TraineeName</span></p>
+                        </div>
+
+                        <form asp-action="SaveResult" method="post">
+                            <input type="hidden" asp-for="TraineeId" />
+
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase fw-bold text-muted">Trainee</label>
+                                <div class="form-control border-0 bg-light py-3 px-4 fw-medium"
+                                    style="border-radius: 12px; color: #6c757d;">
+                                    <i class="bi bi-person-fill me-2"></i> @ViewBag.TraineeName
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="CourseId"
+                                    class="form-label small text-uppercase fw-bold text-muted">Select Course</label>
+                                <select asp-for="CourseId" asp-items="ViewBag.Courses"
+                                    class="form-select border-0 bg-light py-3 px-4" style="border-radius: 12px;">
+                                    <option value="">-- Choose a Course --</option>
+                                </select>
+                                <span asp-validation-for="CourseId" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-5">
+                                <label asp-for="Degree"
+                                    class="form-label small text-uppercase fw-bold text-muted">Obtained Degree</label>
+                                <div class="input-group">
+                                    <span class="input-group-text border-0 bg-light"
+                                        style="border-top-left-radius: 12px; border-bottom-left-radius: 12px;">
+                                        <i class="bi bi-percent"></i>
+                                    </span>
+                                    <input asp-for="Degree" type="number" class="form-control border-0 bg-light py-3"
+                                        placeholder="e.g. 85"
+                                        style="border-top-right-radius: 12px; border-bottom-right-radius: 12px;" />
+                                </div>
+                                <span asp-validation-for="Degree" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-8">
+                                    <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm fw-bold"
+                                        style="border-radius: 12px;">
+                                        Submit Result
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <a asp-controller="Trainee" asp-action="Details" asp-route-id="@Model.TraineeId"
+                                        class="btn btn-light w-100 py-3 fw-bold" style="border-radius: 12px;">
+                                        Cancel
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="text-center mt-4 text-muted small">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Scores will be automatically calculated against course minimum degrees.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .form-select:focus,
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+        border: 1px solid #0d6efd !important;
+    }
+
+    .bg-success-subtle {
+        background-color: #d1e7dd !important;
+    }
+</style>

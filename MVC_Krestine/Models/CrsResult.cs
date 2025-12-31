@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MVC_Krestine.Models;
@@ -6,6 +7,9 @@ namespace MVC_Krestine.Models;
 public class CrsResult
 {
     public int Id { get; set; }
+
+    [Required]
+    [LessThanCourseDegree]
     public int Degree { get; set; }
 
     // --------------------------- Key Relations --------------------------

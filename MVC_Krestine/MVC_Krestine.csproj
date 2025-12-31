@@ -19,6 +19,7 @@
     <Folder Include="Repository\" />
     <Folder Include="ViewModels\" />
     <Folder Include="Views\Course\" />
+    <Folder Include="Views\CrsResult\" />
     <Folder Include="Views\Instructor\" />
     <Folder Include="Views\Trainee\" />
   </ItemGroup>
