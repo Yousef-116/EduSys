@@ -75,8 +75,9 @@
                                             style="letter-spacing: 1px; font-size: 0.7rem;">Active Trainee</span>
                                     </div>
 
-                                    @* <a href="#" class="btn btn-link btn-sm text-decoration-none fw-bold p-0">View Profile →</a> *@
-                                                                                                                                                                        </div>
+                                    <a asp-action="Details" asp-controller="Trainee" asp-route-id="@trainee.Id"
+                                        class="btn btn-link btn-sm text-decoration-none fw-bold p-0">View Profile →</a>
+                                </div>
                             </div>
                         </div>
                     </div>

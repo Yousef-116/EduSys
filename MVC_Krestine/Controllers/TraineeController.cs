@@ -22,6 +22,15 @@ namespace MVC_Krestine.Controllers
             var trainees = traineeReprository.GetAll();
             return View("Trainees", trainees);
         }
+        public IActionResult Details(int id)
+        {
+            var traineeDetails = traineeReprository.GetDetails(id);
+            if (traineeDetails == null)
+            {
+                return NotFound();
+            }
+            return View("TraineeDetails", traineeDetails);
+        }
 
         public IActionResult NoSpaces(string name)
         {
