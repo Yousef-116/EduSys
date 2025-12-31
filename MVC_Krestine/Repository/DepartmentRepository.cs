@@ -3,14 +3,13 @@ using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Repository;
 
-public class DepartmentRepository
+public class DepartmentRepository : IDepartmentRepository
 {
     ItiContext context;
     public DepartmentRepository(ItiContext _context)
     {
         context = _context;
     }
-
 
     public List<Department> GetAll()
     {

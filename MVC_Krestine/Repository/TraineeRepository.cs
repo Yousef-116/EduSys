@@ -4,7 +4,7 @@ using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Repository;
 
-public class TraineeRepository
+public class TraineeRepository : ITraineeRepository
 {
     ItiContext context;
     public TraineeRepository(ItiContext _context)

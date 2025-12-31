@@ -9,9 +9,9 @@ namespace MVC_Krestine.Controllers
     public class DepartmentController : Controller
     {
         //        private readonly ItiContext _db;
-        private readonly DepartmentRepository departmentRepository;
+        private readonly IDepartmentRepository departmentRepository;
 
-        public DepartmentController(DepartmentRepository DR)
+        public DepartmentController(IDepartmentRepository DR)
         {
             departmentRepository = DR;
         }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using MVC_Krestine.Models;
 using MVC_Krestine.Repository;
 
@@ -8,10 +9,10 @@ namespace MVC_Krestine.Controllers
 {
     public class TraineeController : Controller
     {
-        private readonly TraineeRepository traineeReprository;
-        private readonly DepartmentRepository departmentRepository;
+        private readonly ITraineeRepository traineeReprository;
+        private readonly IDepartmentRepository departmentRepository;
 
-        public TraineeController(TraineeRepository _traineeReprository, DepartmentRepository _departmentRepository)
+        public TraineeController(ITraineeRepository _traineeReprository, IDepartmentRepository _departmentRepository)
         {
             traineeReprository = _traineeReprository;
             departmentRepository = _departmentRepository;

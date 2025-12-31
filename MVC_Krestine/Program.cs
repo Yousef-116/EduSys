@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using MVC_Krestine.Models;
 using MVC_Krestine.Repository;
 
@@ -25,8 +26,8 @@ builder.Services.AddDbContext<ItiContext>(options =>
 });
 
 // Add this after AddDbContext
-builder.Services.AddScoped<TraineeRepository>();
-builder.Services.AddScoped<DepartmentRepository>();
+builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
+builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
 // Or if you have an interface:
 // builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
