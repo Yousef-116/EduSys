@@ -48,5 +48,19 @@ namespace MVC_Krestine.Controllers
             return View("AddResult", model);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteResult(int id)
+        {
+            var result = _db.CrsResults.Find(id);
+            if (result == null) return NotFound();
+
+            int traineeId = (int)result.TraineeId; // Save ID to redirect back to the right profile
+
+            _db.CrsResults.Remove(result);
+            _db.SaveChanges();
+
+            return RedirectToAction("Details", "Trainee", new { id = traineeId });
+        }
     }
 }

@@ -41,6 +41,7 @@ public class TraineeRepository : ITraineeRepository
             .Where(tc => tc.TraineeId == id)
             .Select(tc => new TraineeCourseResultViewModel
             {
+                CourseResultsId = tc.Id,
                 CourseTitle = tc.Course.Title,
                 TraineeDegree = tc.Degree,
                 MinDegree = tc.Course.MinDegree,
