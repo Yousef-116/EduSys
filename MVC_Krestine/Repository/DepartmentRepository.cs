@@ -13,6 +13,12 @@ public class DepartmentRepository : IDepartmentRepository
 
     public List<Department> GetAll()
     {
+        // var n = context.UserLogins.ToList();
+        // foreach (var item in n)
+        // {
+        //     Console.WriteLine(item.ProviderDisplayName);
+        // }
+        // System.Console.WriteLine("---------------------------------------------------");
         return context.Departments.ToList();
     }
     public void Add(Department Dept)

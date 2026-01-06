@@ -1,9 +1,10 @@
 using System;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MVC_Krestine.Models;
 
-public class ItiContext : DbContext   // PascalCase
+public class ItiContext : IdentityDbContext<ApplicationUser>
 {
     public DbSet<Trainee> Trainees { get; set; }
     public DbSet<Instructor> Instructors { get; set; }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using MVC_Krestine.Models;
@@ -24,6 +25,10 @@ builder.Services.AddDbContext<ItiContext>(options =>
         ServerVersion.AutoDetect(connectionString) // Auto-detect MySQL version
     );
 });
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<ItiContext>();
+//.AddDefaultTokenProviders();
 
 // Add this after AddDbContext
 builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
