@@ -4,9 +4,11 @@ using MVC_Krestine.Models;
 using MVC_Krestine.Repository;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 
 namespace MVC_Krestine.Controllers
 {
+    [Authorize]
     public class DepartmentController : Controller
     {
         //        private readonly ItiContext _db;
@@ -18,9 +20,11 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department
-        [Authorize]
+
         public IActionResult Index()
         {
+            //Claim claim = User.Claims.FirstOrDefault(c => c.Type == "UserAddress");
+            //System.Console.WriteLine("User Address from Claim: " + claim?.Value);
             // In a real app: return View(_context.Departments.ToList());
             return View("Departments", departmentRepository.GetAll());
         }

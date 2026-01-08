@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -5,6 +6,7 @@ using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Controllers
 {
+    [Authorize]
     public class InstructorController : Controller
     {
         private readonly ItiContext _db;

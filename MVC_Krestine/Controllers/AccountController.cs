@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -23,34 +24,31 @@ namespace MVC_Krestine.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            //ApplicationUser user = new ApplicationUser();
-
-
             return View("Register");
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> SaveRegister(RegisterAccountViewModel model)
         {
             if (ModelState.IsValid)
             {
-
                 ApplicationUser newUser = new ApplicationUser
                 {
                     UserName = model.UserName,
                     Email = model.Email,
-                    Address = model.Address,
-                    PasswordHash = model.Password // Note: In real applications, use UserManager to hash passwords
+                    Address = model.Address
+                    // Note: PasswordHash is handled automatically by CreateAsync(user, password)
                 };
 
                 var res = await userManager.CreateAsync(newUser, model.Password);
 
                 if (res.Succeeded)
                 {
-                    // User created successfully
-                    await signInManager.SignInAsync(newUser, isPersistent: false);
+                    // 1. REMOVED: await signInManager.SignInAsync(newUser, isPersistent: false);
 
-                    return RedirectToAction("Index", "Department");
+                    // 2. CHANGED: Redirect to Login instead of Department Index
+                    return RedirectToAction("Login");
                 }
                 else
                 {
@@ -60,25 +58,18 @@ namespace MVC_Krestine.Controllers
                     }
                     return View("Register", model);
                 }
-
-                // Here you would typically create the user and save to the database
-                // For example:
-
-
-                // Save newUser to the database (not implemented here)
-
-                // return RedirectToAction("Index", "Home"); // Redirect after successful registration
             }
 
-            // If we got this far, something failed; redisplay form
             return View("Register", model);
         }
 
+        [HttpGet]
         public IActionResult Login()
         {
             return View("Login");
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> SaveLogin(LoginUserViewModel userlogin)
         {
             if (ModelState.IsValid)
@@ -91,7 +82,15 @@ namespace MVC_Krestine.Controllers
                     bool found = await userManager.CheckPasswordAsync(user, userlogin.Password);
                     if (found)
                     {
-                        await signInManager.SignInAsync(user, isPersistent: userlogin.RememberMe);
+                        List<Claim> userClaims = new List<Claim>
+                        {
+                            //new Claim(ClaimTypes.Name, user.UserName),
+                            //new Claim(ClaimTypes.Email, user.Email ?? ""),
+                            new Claim("UserAddress", user.Address ?? "")
+                        };
+
+                        //await signInManager.SignInAsync(user, isPersistent: userlogin.RememberMe);
+                        await signInManager.SignInWithClaimsAsync(user, isPersistent: userlogin.RememberMe, userClaims);
                         return RedirectToAction("Index", "Department");
                     }
                     else
@@ -104,22 +103,6 @@ namespace MVC_Krestine.Controllers
                     ModelState.AddModelError(string.Empty, "User not found.");
                 }
 
-
-
-                // var result = await signInManager.PasswordSignInAsync(
-                // userlogin.UserName, 
-                // userlogin.Password, 
-                // userlogin.RememberMe, 
-                // lockoutOnFailure: false);
-
-                // if (result.Succeeded)
-                // {
-                //     return RedirectToAction("Index", "Department");
-                // }
-                // else
-                // {
-                //     ModelState.AddModelError(string.Empty, "Invalid login attempt.");
-                // }
             }
             return View("Login", userlogin);
         }

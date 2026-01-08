@@ -24,6 +24,7 @@
     <Folder Include="Views\Course\" />
     <Folder Include="Views\CrsResult\" />
     <Folder Include="Views\Instructor\" />
+    <Folder Include="Views\Role\" />
     <Folder Include="Views\Trainee\" />
   </ItemGroup>
 

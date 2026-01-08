@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ using MVC_Krestine.Repository;
 
 namespace MVC_Krestine.Controllers
 {
+    [Authorize]
     public class TraineeController : Controller
     {
         private readonly ITraineeRepository traineeReprository;

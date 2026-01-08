@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Controllers
 {
+    [Authorize]
     public class CrsResultController : Controller
     {
         private readonly ItiContext _db; // Replace ItiContext with your actual DbContext name
