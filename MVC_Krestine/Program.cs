@@ -26,9 +26,16 @@ builder.Services.AddDbContext<ItiContext>(options =>
     );
 });
 
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
-    .AddEntityFrameworkStores<ItiContext>();
-//.AddDefaultTokenProviders();
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(option =>
+{
+    option.Password.RequireDigit = false;
+    option.Password.RequiredLength = 4;
+    option.Password.RequireLowercase = false;
+    option.Password.RequireNonAlphanumeric = false;
+    option.Password.RequireUppercase = false;
+})
+    .AddEntityFrameworkStores<ItiContext>()
+.AddDefaultTokenProviders();
 
 // Add this after AddDbContext
 builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
@@ -49,6 +56,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

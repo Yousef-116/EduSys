@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MVC_Krestine.Models;
 using MVC_Krestine.Repository;
@@ -17,6 +18,7 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department
+        [Authorize]
         public IActionResult Index()
         {
             // In a real app: return View(_context.Departments.ToList());

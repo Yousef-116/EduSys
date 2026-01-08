@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -39,6 +43,20 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="Course" asp-action="index">Courses</a>
                         </li>
 
+                        @* <div class="navbar-nav ml-auto"> *@
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <span class="nav-item nav-link ">Hello @User.Identity.Name!</span>
+                            <form method="post" asp-controller="Account" asp-action="Logout" class="form-inline">
+                                <button type="submit" class="nav-link btn btn-link">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="nav-item nav-link " asp-controller="Account" asp-action="Login">Login</a>
+                            <a class="nav-item nav-link " asp-controller="Account" asp-action="Register">Register</a>
+                        }
+                        @* </div> *@
 
                         @* <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>

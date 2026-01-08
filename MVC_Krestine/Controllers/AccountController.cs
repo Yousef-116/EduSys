@@ -43,7 +43,7 @@ namespace MVC_Krestine.Controllers
                     PasswordHash = model.Password // Note: In real applications, use UserManager to hash passwords
                 };
 
-                var res = await userManager.CreateAsync(newUser);
+                var res = await userManager.CreateAsync(newUser, model.Password);
 
                 if (res.Succeeded)
                 {
@@ -74,5 +74,60 @@ namespace MVC_Krestine.Controllers
             return View("Register", model);
         }
 
+        public IActionResult Login()
+        {
+            return View("Login");
+        }
+        [HttpPost]
+        public async Task<IActionResult> SaveLogin(LoginUserViewModel userlogin)
+        {
+            if (ModelState.IsValid)
+            {
+                ApplicationUser user =
+                    await userManager.FindByNameAsync(userlogin.UserName);
+
+                if (user != null)
+                {
+                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password);
+                    if (found)
+                    {
+                        await signInManager.SignInAsync(user, isPersistent: userlogin.RememberMe);
+                        return RedirectToAction("Index", "Department");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid password.");
+                    }
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "User not found.");
+                }
+
+
+
+                // var result = await signInManager.PasswordSignInAsync(
+                // userlogin.UserName, 
+                // userlogin.Password, 
+                // userlogin.RememberMe, 
+                // lockoutOnFailure: false);
+
+                // if (result.Succeeded)
+                // {
+                //     return RedirectToAction("Index", "Department");
+                // }
+                // else
+                // {
+                //     ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                // }
+            }
+            return View("Login", userlogin);
+        }
+
+        public async Task<IActionResult> Logout() // Make it async Task
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Login"); // Redirect to login page
+        }
     }
 }

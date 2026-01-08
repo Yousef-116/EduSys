@@ -13,6 +13,12 @@ public class HomeController : Controller
         _logger = logger;
     }
 
+    public IActionResult testAuth()
+    {
+        User.Claims.ToList().ForEach(c => System.Console.WriteLine($"Type: {c.Type}  -  Value: {c.Value}"));
+
+        return Content("my age");
+    }
     public IActionResult Index()
     {
         return View();
