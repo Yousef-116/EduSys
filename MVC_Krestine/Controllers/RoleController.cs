@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MVC_Krestine.Models;
 using MVC_Krestine.ViewModels;
 
 namespace MVC_Krestine.Controllers
@@ -9,9 +11,13 @@ namespace MVC_Krestine.Controllers
     public class RoleController : Controller
     {
         private readonly RoleManager<IdentityRole> roleManager;
-        public RoleController(RoleManager<IdentityRole> roleManager)
+
+        private readonly UserManager<ApplicationUser> userManager;
+
+        public RoleController(RoleManager<IdentityRole> roleManager, UserManager<ApplicationUser> userManager)
         {
             this.roleManager = roleManager;
+            this.userManager = userManager;
         }
         // GET: RoleController
         public ActionResult Index()
@@ -54,8 +60,79 @@ namespace MVC_Krestine.Controllers
             return View("AddRole", roleVM);
         }
 
+        // // GET: Account/UserList
+        // public async Task<IActionResult> UserList()
+        // {
+        //     var users = userManager.Users.ToList();
+        //     var allRoles = roleManager.Roles.Select(r => r.Name).ToList();
+        //     var model = new List<UserRoleSelectionViewModel>();
+
+        //     foreach (var user in users)
+        //     {
+        //         var userRoles = await userManager.GetRolesAsync(user);
+        //         model.Add(new UserRoleSelectionViewModel
+        //         {
+        //             UserId = user.Id,
+        //             UserName = user.UserName,
+        //             Email = user.Email,
+        //             SelectedRole = userRoles.FirstOrDefault(), // Assumes one role per user
+        //             AllRoles = allRoles
+        //         });
+        //     }
+
+        //     return View(model);
+        // }
+        public async Task<IActionResult> UserList()
+        {
+            var users = userManager.Users.ToList();
+            var roles = roleManager.Roles.Select(r => r.Name).ToList();
+
+            var model = new List<UserRoleSelectionViewModel>();
+
+            foreach (var user in users)
+            {
+                var userRoles = await userManager.GetRolesAsync(user);
+
+                model.Add(new UserRoleSelectionViewModel
+                {
+                    UserId = user.Id,
+                    UserName = user.UserName,
+                    Email = user.Email,
+                    AllRoles = roles,
+                    SelectedRole = userRoles.FirstOrDefault() // 🔥 THIS LINE
+                });
+            }
+
+            return View(model);
+        }
 
 
+        // POST: Account/UpdateUserRoles
+        [HttpPost]
+        public async Task<IActionResult> UpdateUserRole(UserRoleSelectionViewModel model)
+        {
+            var user = await userManager.FindByIdAsync(model.UserId);
+            if (user == null)
+                return NotFound();
+
+            var currentRoles = await userManager.GetRolesAsync(user);
+            var currentRole = currentRoles.FirstOrDefault();
+
+            // No change? do nothing
+            if (currentRole == model.SelectedRole)
+                return RedirectToAction("UserList");
+
+            // Remove old role (if exists)
+            if (currentRole != null)
+                await userManager.RemoveFromRoleAsync(user, currentRole);
+
+            // Add new role (if selected)
+            if (!string.IsNullOrEmpty(model.SelectedRole))
+                await userManager.AddToRoleAsync(user, model.SelectedRole);
+
+            TempData["success"] = $"Role updated for {user.UserName}";
+            return RedirectToAction("UserList");
+        }
 
     }
 }

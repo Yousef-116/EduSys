@@ -55,3 +55,7 @@ coverage/
 ## Temp files
 *.tmp
 *.temp
+
+## Others
+*AssignRole.cshtml
+*AssignRoleViewModel.cs

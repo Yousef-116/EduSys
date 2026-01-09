@@ -92,3 +92,34 @@ body {
   font-size: 0.9rem;
   letter-spacing: 0.5px;
 }
+
+
+/* Modern UI Refinements */
+.fs-xs {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.transition-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.transition-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+.form-select:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+  background-color: #fff;
+  border: 1px solid #0d6efd !important;
+}
+
+.table th {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table td {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
