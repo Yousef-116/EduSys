@@ -96,10 +96,10 @@ namespace MVC_Krestine.Controllers
                 model.Add(new UserRoleSelectionViewModel
                 {
                     UserId = user.Id,
-                    UserName = user.UserName,
-                    Email = user.Email,
-                    AllRoles = roles,
-                    SelectedRole = userRoles.FirstOrDefault() // 🔥 THIS LINE
+                    UserName = user.UserName!,
+                    Email = user.Email!,
+                    AllRoles = roles!,
+                    SelectedRole = userRoles.FirstOrDefault()!
                 });
             }
 
@@ -111,7 +111,7 @@ namespace MVC_Krestine.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateUserRole(UserRoleSelectionViewModel model)
         {
-            var user = await userManager.FindByIdAsync(model.UserId);
+            ApplicationUser? user = await userManager.FindByIdAsync(model.UserId!);
             if (user == null)
                 return NotFound();
 

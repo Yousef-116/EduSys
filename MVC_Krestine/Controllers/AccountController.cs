@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MVC_Krestine.Models;
 using MVC_Krestine.ViewModels;
+using Microsoft.AspNetCore.Http; // Make sure this is included
 
 namespace MVC_Krestine.Controllers
 {
@@ -22,6 +23,7 @@ namespace MVC_Krestine.Controllers
 
         // GET: AccountController
         [HttpGet]
+
         public IActionResult Register()
         {
             return View("Register");
@@ -41,7 +43,7 @@ namespace MVC_Krestine.Controllers
                     // Note: PasswordHash is handled automatically by CreateAsync(user, password)
                 };
 
-                var res = await userManager.CreateAsync(newUser, model.Password);
+                var res = await userManager.CreateAsync(newUser, model.Password!);
 
                 if (res.Succeeded)
                 {
@@ -70,16 +72,18 @@ namespace MVC_Krestine.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SaveLogin(LoginUserViewModel userlogin)
+        public async Task<IActionResult> _1SaveLogin(LoginUserViewModel userlogin)
         {
             if (ModelState.IsValid)
             {
-                ApplicationUser user =
-                    await userManager.FindByNameAsync(userlogin.UserName);
+
+                ApplicationUser? user =
+                    await userManager.FindByNameAsync(userName: userlogin.UserName!);
+
 
                 if (user != null)
                 {
-                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password);
+                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password!);
                     if (found)
                     {
                         List<Claim> userClaims = new List<Claim>
@@ -106,11 +110,59 @@ namespace MVC_Krestine.Controllers
             }
             return View("Login", userlogin);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveLogin(LoginUserViewModel userlogin)
+        {
+            if (ModelState.IsValid)
+            {
 
-        public async Task<IActionResult> Logout() // Make it async Task
+                ApplicationUser? user = await userManager.FindByNameAsync(userlogin.UserName!);
+
+
+                if (user != null)
+                {
+                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password!);
+                    if (found)
+                    {
+                        // Generate a unique tab identifier
+                        string tabIdentifier = Guid.NewGuid().ToString();
+
+                        List<Claim> userClaims = new List<Claim>
+                {
+                    new Claim("UserAddress", user.Address ?? ""),
+                    new Claim("TabIdentifier", tabIdentifier) // Add tab identifier
+                };
+
+                        await signInManager.SignInWithClaimsAsync(user,
+                            isPersistent: userlogin.RememberMe,
+                            userClaims);
+
+                        return RedirectToAction("Index", "Department");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid password.");
+                    }
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "User not found.");
+                }
+            }
+            return View("Login", userlogin);
+        }
+        public async Task<IActionResult> _1Logout() // Make it async Task
         {
             await signInManager.SignOutAsync();
             return RedirectToAction("Login"); // Redirect to login page
+        }
+        public async Task<IActionResult> Logout()
+        {
+            // Clear session
+            HttpContext.Session.Clear();
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Login");
         }
     }
 }

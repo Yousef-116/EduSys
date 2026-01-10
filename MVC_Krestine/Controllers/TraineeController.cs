@@ -19,11 +19,13 @@ namespace MVC_Krestine.Controllers
             traineeReprository = _traineeReprository;
             departmentRepository = _departmentRepository;
         }
+        [Authorize(Roles = "Admin, HR")]
         public IActionResult Index()
         {
             var trainees = traineeReprository.GetAll();
             return View("Trainees", trainees);
         }
+
         public IActionResult Details(int id)
         {
             var traineeDetails = traineeReprository.GetDetails(id);
@@ -44,7 +46,7 @@ namespace MVC_Krestine.Controllers
             return Json(true);
         }
 
-
+        [Authorize(Roles = "Admin, HR")]
         public IActionResult AddTrainee()
         {
             ViewBag.Departments = new SelectList(
@@ -55,6 +57,7 @@ namespace MVC_Krestine.Controllers
 
             return View("AddTrainee");
         }
+        [Authorize(Roles = "Admin, HR")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult SaveData(Trainee trainee)
@@ -92,7 +95,7 @@ namespace MVC_Krestine.Controllers
             return View("AddTrainee", trainee);
         }
 
-
+        [Authorize(Roles = "Admin, HR")]
         public IActionResult Edite(int id)
         {
             var trainee = traineeReprository.GetById(id);
@@ -107,7 +110,7 @@ namespace MVC_Krestine.Controllers
             return View("EditeTrainne", trainee);
         }
 
-
+        [Authorize(Roles = "Admin, HR")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult SaveEdite(int id, Trainee trainee)

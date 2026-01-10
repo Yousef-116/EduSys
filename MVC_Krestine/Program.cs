@@ -9,14 +9,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// builder.Services.AddDbContext<ItiContext>(options =>
-//     options.UseMySql(
-//         builder.Configuration.GetConnectionString("DefaultConnection"),
-//         ServerVersion.AutoDetect(
-//             builder.Configuration.GetConnectionString("DefaultConnection")
-//         )
-//     )
-// );
 builder.Services.AddDbContext<ItiContext>(options =>
 {
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -25,6 +17,7 @@ builder.Services.AddDbContext<ItiContext>(options =>
         ServerVersion.AutoDetect(connectionString) // Auto-detect MySQL version
     );
 });
+
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(option =>
 {
@@ -41,8 +34,18 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(option =>
 builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
-// Or if you have an interface:
-// builder.Services.AddScoped<ITraineeRepository, TraineeRepository>();
+
+
+// Add session services
+builder.Services.AddDistributedMemoryCache(); // This is required for session
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true; // Make the session cookie essential
+    options.Cookie.Name = "MVC_Krestine.Session";
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -54,7 +57,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles(); // Make sure this is here
 app.UseRouting();
+
+// Add UseSession middleware here - ORDER IS IMPORTANT!
+app.UseSession(); // This must come before UseAuthentication and UseAuthorization
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -65,6 +72,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

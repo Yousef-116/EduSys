@@ -33,7 +33,9 @@ public class TraineeRepository : ITraineeRepository
             .Include(e => e.Department)
             .FirstOrDefault(e => e.Id == id);
 
-        if (trainee == null) return null;
+        if (trainee == null)
+            throw new KeyNotFoundException("Trainee not found");
+
 
         // Fetch results - .ToList() will return an empty list, not null, 
         // but we ensure it matches the ViewModel property name exactly.
@@ -42,7 +44,7 @@ public class TraineeRepository : ITraineeRepository
             .Select(tc => new TraineeCourseResultViewModel
             {
                 CourseResultsId = tc.Id,
-                CourseTitle = tc.Course.Title,
+                CourseTitle = tc.Course!.Title,
                 TraineeDegree = tc.Degree,
                 MinDegree = tc.Course.MinDegree,
                 TotalDegree = tc.Course.Degree

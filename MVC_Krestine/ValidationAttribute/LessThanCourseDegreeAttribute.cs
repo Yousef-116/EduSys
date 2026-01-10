@@ -22,7 +22,8 @@ public class LessThanCourseDegreeAttribute : ValidationAttribute
             return ValidationResult.Success; // [Required] will handle null
         }
 
-        var dbContext = (ItiContext)validationContext.GetService(typeof(ItiContext));
+        var dbContext = validationContext.GetService(typeof(ItiContext)) as ItiContext;
+
         if (dbContext == null)
         {
             // If we can't get the context, skip validation
