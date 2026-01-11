@@ -3,29 +3,32 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MVC_Krestine.Models;
+using MVC_Krestine.Repository;
 
 namespace MVC_Krestine.Controllers
 {
     [Authorize]
     public class CourseController : Controller
     {
-        // GET: CourseController
-        private readonly ItiContext _db;
+        private readonly ICourseRepository courseRepository;
+        private readonly IDepartmentRepository departmentRepository;
 
-        public CourseController(ItiContext db)
+        public CourseController(ICourseRepository _courseRepository, IDepartmentRepository _departmentRepository, ItiContext db)
         {
-            _db = db;
+            courseRepository = _courseRepository;
+            departmentRepository = _departmentRepository;
         }
+
 
         public ActionResult Index()
         {
-            return View("Courses", _db.Courses.Include(c => c.Department).ToList());
+            return View("Courses", courseRepository.GetAll());
         }
 
         public IActionResult AddCourse()
         {
             ViewBag.Departments = new SelectList(
-                _db.Departments,
+                departmentRepository.GetAll(),
                 "Id",
                 "Name"
             );
@@ -39,8 +42,8 @@ namespace MVC_Krestine.Controllers
             if (ModelState.IsValid)
             {
                 // Your logic to save to Database goes here
-                _db.Courses.Add(course);
-                _db.SaveChanges();
+                courseRepository.Add(course);
+                courseRepository.Save();
 
                 return RedirectToAction(nameof(Index));
             }
@@ -61,7 +64,7 @@ namespace MVC_Krestine.Controllers
             }
 
             ViewBag.Departments = new SelectList(
-                _db.Departments,
+                departmentRepository.GetAll(),
                 "Id",
                 "Name"
             );
@@ -71,9 +74,9 @@ namespace MVC_Krestine.Controllers
         // GET: Department/Edit/5
         public IActionResult EditCourse(int id)
         {
-            var course = _db.Courses.FirstOrDefault(d => d.Id == id);
+            var course = courseRepository.GetById(id);
             ViewBag.Departments = new SelectList(
-            _db.Departments,
+            departmentRepository.GetAll(),
             "Id",
             "Name"
         );
@@ -91,14 +94,14 @@ namespace MVC_Krestine.Controllers
             if (ModelState.IsValid)
             {
                 // Your logic to update the Database goes here
-                _db.Courses.Update(course);
-                _db.SaveChanges();
+                courseRepository.Update(course);
+                courseRepository.Save();
 
                 return RedirectToAction(nameof(Index));
             }
 
             ViewBag.Departments = new SelectList(
-                _db.Departments,
+                courseRepository.GetAll(),
                 "Id",
                 "Name"
             );
@@ -109,14 +112,8 @@ namespace MVC_Krestine.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Delete(int id)
         {
-            var course = _db.Courses.Find(id);
-
-            if (course == null)
-                return NotFound();
-
-            _db.Courses.Remove(course);
-            _db.SaveChanges();
-
+            courseRepository.Delete(id);
+            courseRepository.Save();
             return RedirectToAction("Index");
         }
 
