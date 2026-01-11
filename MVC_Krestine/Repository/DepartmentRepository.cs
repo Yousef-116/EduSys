@@ -21,6 +21,12 @@ public class DepartmentRepository : IDepartmentRepository
         // System.Console.WriteLine("---------------------------------------------------");
         return context.Departments.ToList();
     }
+
+    public List<Course> GetCourses(int DeptId)
+    {
+        var courses = context.Courses.Where(c => c.DepartmentId == DeptId).ToList();
+        return courses;
+    }
     public void Add(Department Dept)
     {
         context.Departments.Add(Dept);

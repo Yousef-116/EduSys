@@ -29,6 +29,12 @@ namespace MVC_Krestine.Controllers
             return View("Departments", departmentRepository.GetAll());
         }
 
+        public IActionResult GetCoursesByDeptId(int DeptId)
+        {
+            var courses = departmentRepository.GetCourses(DeptId);
+            return Json(courses);
+        }
+
         // GET: Department/Details/5
         public IActionResult Details(int id)
         {

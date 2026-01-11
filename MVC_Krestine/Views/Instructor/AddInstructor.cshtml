@@ -66,8 +66,9 @@
 
                                     <div class="col-md-6 mb-3">
                                         <div class="form-floating">
-                                            <select asp-for="DepartmentId" asp-items="ViewBag.Departments"
-                                                class="form-select border-0 bg-light" style="border-radius: 10px;">
+                                            <select id="DeptList" asp-for="DepartmentId" asp-items="ViewBag.Departments"
+                                                onchange="DeptSelected()" class="form-select border-0 bg-light"
+                                                style="border-radius: 10px;">
                                                 <option value="">-- Department --</option>
                                             </select>
                                             <label asp-for="DepartmentId">Department</label>
@@ -77,7 +78,7 @@
 
                                     <div class="col-md-6 mb-4">
                                         <div class="form-floating">
-                                            <select asp-for="CourseId" asp-items="ViewBag.Courses"
+                                            <select id="CourseList" asp-for="CourseId" asp-items="ViewBag.Courses"
                                                 class="form-select border-0 bg-light" style="border-radius: 10px;">
                                                 <option value="">-- Assigned Course --</option>
                                             </select>
@@ -102,6 +103,28 @@
             </div>
         </div>
     </div>
+
+    <script src="~/lib\jquery\dist\jquery.min.js"></script>
+    <script>
+        function DeptSelected() {
+            var DeptId = document.getElementById("DeptList").value;
+            var CourseList = document.getElementById("CourseList")
+
+            CourseList.innerHTML = ""
+            $.ajax({
+                url: "/Department/GetCoursesByDeptId?deptid=" + DeptId,
+                success: function (result) {
+                    //console.log(result)
+                    for (let i of result) {
+                        CourseList.innerHTML += "<option value=" + i.departmentid + "> " + i.title + "</option>"
+                    }
+                }
+            })
+
+
+
+        }
+    </script>
 </section>
 
 <style>
