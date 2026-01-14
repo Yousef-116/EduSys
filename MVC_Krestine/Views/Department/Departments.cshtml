@@ -10,11 +10,14 @@
             </p>
         </div>
         <div class="mt-3 mt-md-0">
-            <a class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center" asp-action="AddDept"
-                asp-controller="Department">
-                <i class="bi bi-plus-circle-fill me-2"></i>
-                <span>Add Department</span>
-            </a>
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+            {
+                <a class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center" asp-action="AddDept"
+                    asp-controller="Department">
+                    <i class="bi bi-plus-circle-fill me-2"></i>
+                    <span>Add Department</span>
+                </a>
+            }
         </div>
     </div>
 </div>
@@ -27,11 +30,14 @@
                 <div class="department-card shadow-sm p-4 bg-white rounded h-100 position-relative">
 
                     <div class="position-absolute" style="top: 15px; right: 15px; z-index: 5;">
-                        <a asp-action="EditDept" asp-route-id="@department.Id"
-                            class="btn btn-light btn-sm rounded-circle shadow-sm border edit-btn-hover"
-                            title="Edit Department">
-                            <i class="bi bi-pencil-fill text-primary"></i>
-                        </a>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <a asp-action="EditDept" asp-route-id="@department.Id"
+                                class="btn btn-light btn-sm rounded-circle shadow-sm border edit-btn-hover"
+                                title="Edit Department">
+                                <i class="bi bi-pencil-fill text-primary"></i>
+                            </a>
+                        }
                     </div>
 
                     <div class="icon-container mb-3">
@@ -56,7 +62,7 @@
                             class="stretched-link text-decoration-none fw-bold text-primary">
                             View Logistics <i class="bi bi-chevron-right ms-1"></i>
                         </a> *@
-                    </div>
+                        </div>
                 </div>
             </div>
         }

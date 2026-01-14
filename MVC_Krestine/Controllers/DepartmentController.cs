@@ -8,7 +8,7 @@ using System.Security.Claims;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
     public class DepartmentController : Controller
     {
         //        private readonly ItiContext _db;
@@ -21,6 +21,7 @@ namespace MVC_Krestine.Controllers
 
         // GET: Department
 
+        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public IActionResult Index()
         {
             //Claim claim = User.Claims.FirstOrDefault(c => c.Type == "UserAddress");
@@ -36,6 +37,7 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department/Details/5
+        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public IActionResult Details(int id)
         {
             var dept = departmentRepository.GetById(id);
@@ -47,6 +49,7 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department/Create
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult AddDept()
         {
             return View("AddDept");
@@ -54,6 +57,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult SaveData(Department dept)
         {
             if (ModelState.IsValid)
@@ -67,6 +71,7 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department/Edit/5
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult EditDept(int id)
         {
             var dept = departmentRepository.GetById(id);
@@ -79,6 +84,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult UpdateDept(Department dept)
         {
             if (ModelState.IsValid)
@@ -93,6 +99,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult Delete(int id)
         {
             departmentRepository.Delete(id);

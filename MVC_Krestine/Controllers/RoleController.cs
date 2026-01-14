@@ -82,10 +82,16 @@ namespace MVC_Krestine.Controllers
 
         //     return View(model);
         // }
+        [HttpGet]
         public async Task<IActionResult> UserList()
         {
             var users = userManager.Users.ToList();
-            var roles = roleManager.Roles.Select(r => r.Name).ToList();
+
+            // Get all roles EXCEPT "Admin"
+            var roles = roleManager.Roles
+                //.Where(r => r.Name != "Admin")  // ← Only change here
+                .Select(r => r.Name)
+                .ToList();
 
             var model = new List<UserRoleSelectionViewModel>();
 
@@ -111,6 +117,13 @@ namespace MVC_Krestine.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateUserRole(UserRoleSelectionViewModel model)
         {
+            // Prevent anyone from assigning "Admin" role
+            // if (model.SelectedRole == "Admin")  // ← Add this check
+            // {
+            //     TempData["error"] = "Admin role cannot be assigned through this interface.";
+            //     return RedirectToAction("UserList");
+            // }
+
             ApplicationUser? user = await userManager.FindByIdAsync(model.UserId!);
             if (user == null)
                 return NotFound();
@@ -122,9 +135,11 @@ namespace MVC_Krestine.Controllers
             if (currentRole == model.SelectedRole)
                 return RedirectToAction("UserList");
 
-            // Remove old role (if exists)
-            if (currentRole != null)
+            // Remove old role (if exists and it's not "Admin")
+            if (currentRole != null && currentRole != "Admin")  // ← Don't remove Admin role
+            {
                 await userManager.RemoveFromRoleAsync(user, currentRole);
+            }
 
             // Add new role (if selected)
             if (!string.IsNullOrEmpty(model.SelectedRole))
@@ -133,6 +148,5 @@ namespace MVC_Krestine.Controllers
             TempData["success"] = $"Role updated for {user.UserName}";
             return RedirectToAction("UserList");
         }
-
     }
 }

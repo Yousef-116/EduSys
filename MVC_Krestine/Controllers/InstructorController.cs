@@ -6,7 +6,7 @@ using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
     public class InstructorController : Controller
     {
         private readonly ItiContext _db;
@@ -16,6 +16,7 @@ namespace MVC_Krestine.Controllers
             _db = db;
         }
 
+        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public IActionResult Index()
         {
             var instructors = _db.Instructors
@@ -25,6 +26,8 @@ namespace MVC_Krestine.Controllers
 
             return View("instructors", instructors);
         }
+
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult AddInstructor()
         {
             // Populate Dropdowns
@@ -44,6 +47,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult SaveData(Instructor instructor)
         {
             if (ModelState.IsValid)
@@ -75,6 +79,7 @@ namespace MVC_Krestine.Controllers
             return View("AddInstructor", instructor);
         }
 
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult Edite(int id)
         {
             var instructor = _db.Instructors.Find(id);
@@ -97,6 +102,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult SaveEdite(int id, Instructor instructor)
         {
             instructor.Id = id;
@@ -145,6 +151,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult Delete(int id)
         {
             var instructor = _db.Instructors.Find(id);

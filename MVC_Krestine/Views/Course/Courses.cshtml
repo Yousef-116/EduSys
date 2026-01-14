@@ -10,11 +10,14 @@
             </p>
         </div>
         <div class="mt-3 mt-md-0">
-            <a class="btn btn-info text-white btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center"
-                asp-action="AddCourse" asp-controller="Course">
-                <i class="bi bi-journal-plus me-2"></i>
-                <span>Create New Course</span>
-            </a>
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+            {
+                <a class="btn btn-info text-white btn-lg px-4 rounded-pill shadow-sm d-flex align-items-center"
+                    asp-action="AddCourse" asp-controller="Course">
+                    <i class="bi bi-journal-plus me-2"></i>
+                    <span>Create New Course</span>
+                </a>
+            }
         </div>
     </div>
 </div>
@@ -41,10 +44,13 @@
                                     </span>
                                 </div>
                                 <div class="position-relative" style="z-index: 10;">
-                                    <a asp-action="EditCourse" asp-route-id="@course.Id"
-                                        class="btn btn-light btn-sm rounded-circle shadow-sm border me-1">
-                                        <i class="bi bi-pencil-fill text-secondary"></i>
-                                    </a>
+                                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                    {
+                                        <a asp-action="EditCourse" asp-route-id="@course.Id"
+                                            class="btn btn-light btn-sm rounded-circle shadow-sm border me-1">
+                                            <i class="bi bi-pencil-fill text-secondary"></i>
+                                        </a>
+                                    }
                                 </div>
                             </div>
 
@@ -64,7 +70,8 @@
                             </div>
                         </div>
                     </div>
-                    <a asp-action="Details" asp-route-id="@course.Id" class="stretched-link"></a>
+
+                    @* o *@
                 </div>
             </div>
         }

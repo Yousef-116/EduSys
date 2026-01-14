@@ -48,7 +48,6 @@ namespace MVC_Krestine.Controllers
                 if (res.Succeeded)
                 {
                     // 1. REMOVED: await signInManager.SignInAsync(newUser, isPersistent: false);
-
                     // 2. CHANGED: Redirect to Login instead of Department Index
                     return RedirectToAction("Login");
                 }

@@ -7,7 +7,7 @@ using MVC_Krestine.Repository;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
     public class CourseController : Controller
     {
         private readonly ICourseRepository courseRepository;
@@ -19,12 +19,13 @@ namespace MVC_Krestine.Controllers
             departmentRepository = _departmentRepository;
         }
 
-
+        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public ActionResult Index()
         {
             return View("Courses", courseRepository.GetAll());
         }
 
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult AddCourse()
         {
             ViewBag.Departments = new SelectList(
@@ -37,6 +38,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult SaveData(Course course)
         {
             if (ModelState.IsValid)
@@ -72,6 +74,7 @@ namespace MVC_Krestine.Controllers
         }
 
         // GET: Department/Edit/5
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult EditCourse(int id)
         {
             var course = courseRepository.GetById(id);
@@ -89,6 +92,7 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult UpdateData(Course course)
         {
             if (ModelState.IsValid)
@@ -110,15 +114,13 @@ namespace MVC_Krestine.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Manager,Admin")]
         public IActionResult Delete(int id)
         {
             courseRepository.Delete(id);
             courseRepository.Save();
             return RedirectToAction("Index");
         }
-
-
-
 
     }
 }
