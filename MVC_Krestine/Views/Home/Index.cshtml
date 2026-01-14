@@ -1,8 +1,127 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+</div> *@
+<section id="hero" class="hero section bg-light overflow-hidden">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 aos-init aos-animate" data-aos="fade-right" data-aos-delay="100">
+                <div class="hero-content">
+                    <span class="badge bg-soft-primary text-primary mb-3 px-3 py-2 rounded-pill fw-bold">
+                        Empowering Your Learning Journey
+                    </span>
+
+                    <h1 class="display-4 fw-bold text-dark mb-3">
+                        Unlock Your Potential with <span class="text-primary">EduSys</span>
+                    </h1>
+
+                    <p class="lead text-muted mb-4">
+                        Access world-class courses, expert instructors, and a community of lifelong learners.
+                        Start your journey today and master the skills of tomorrow.
+                    </p>
+
+                    <div class="hero-buttons mb-5">
+                        <a asp-controller="Course" asp-action="Index"
+                            class="btn btn-primary btn-lg rounded-pill px-4 me-3 shadow-sm">
+                            <i class="bi bi-book-half me-2"></i>Explore Courses
+                        </a>
+                        <a asp-controller="Department" asp-action="Index"
+                            class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                            Learn More
+                        </a>
+                    </div>
+
+                    <div class="hero-stats d-flex gap-4">
+                        <div class="stat-item">
+                            <h4 class="fw-bold mb-0">12k+</h4>
+                            <small class="text-muted">Active Students</small>
+                        </div>
+                        <div class="border-start ps-4 stat-item">
+                            <h4 class="fw-bold mb-0">500+</h4>
+                            <small class="text-muted">Expert Tutors</small>
+                        </div>
+                        <div class="border-start ps-4 stat-item">
+                            <h4 class="fw-bold mb-0">4.9/5</h4>
+                            <small class="text-muted">Course Rating</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 aos-init aos-animate mt-5 mt-lg-0" data-aos="fade-left" data-aos-delay="200">
+                <div class="hero-visual position-relative">
+                    <div class="hero-image rounded-4 overflow-hidden border border-5 border-white">
+                        <img src="https://bootstrapmade.com/content/demo/Elevate/assets/img/illustration/illustration-27.webp"
+                            alt="Educational Learning" class="img-fluid">
+                    </div>
+
+                    <div class="position-absolute top-100 start-0 translate-middle-y bg-white p-3 rounded-3 shadow-sm border d-none d-md-block"
+                        style="margin-left: -20px;">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="p-2 bg-success text-white rounded-circle">
+                                <i class="bi bi-check2-circle"></i>
+                            </div>
+                            <span class="fw-bold small">Certified Programs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-bg-elements">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-particles"></div>
+    </div>
+</section>
+
+<style>
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    #hero {
+        position: relative;
+        padding: 80px 0;
+        background: radial-gradient(circle at top right, #f8f9fa, #ffffff);
+    }
+
+    .hero-image img {
+        transition: transform 0.5s ease;
+    }
+
+    .hero-image:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Keep the background shapes subtle */
+    .bg-shape {
+        position: absolute;
+        z-index: -1;
+        opacity: 0.4;
+        filter: blur(60px);
+    }
+
+    .shape-1 {
+        top: 10%;
+        right: 10%;
+        width: 300px;
+        height: 300px;
+        background: #0d6efd;
+        border-radius: 50%;
+    }
+
+    .shape-2 {
+        bottom: 10%;
+        left: 5%;
+        width: 200px;
+        height: 200px;
+        background: #6f42c1;
+        border-radius: 50%;
+    }
+</style>
