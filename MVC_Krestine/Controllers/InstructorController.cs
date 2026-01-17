@@ -6,7 +6,8 @@ using MVC_Krestine.Models;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    [Authorize]
     public class InstructorController : Controller
     {
         private readonly ItiContext _db;
@@ -16,7 +17,8 @@ namespace MVC_Krestine.Controllers
             _db = db;
         }
 
-        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+        //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+        [Authorize]
         public IActionResult Index()
         {
             var instructors = _db.Instructors

@@ -8,7 +8,8 @@ using System.Security.Claims;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    [Authorize]
     public class DepartmentController : Controller
     {
         //        private readonly ItiContext _db;
@@ -21,7 +22,7 @@ namespace MVC_Krestine.Controllers
 
         // GET: Department
 
-        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+        //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public IActionResult Index()
         {
             //Claim claim = User.Claims.FirstOrDefault(c => c.Type == "UserAddress");

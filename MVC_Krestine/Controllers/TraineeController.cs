@@ -8,7 +8,8 @@ using MVC_Krestine.Repository;
 
 namespace MVC_Krestine.Controllers
 {
-    [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+    [Authorize]
     public class TraineeController : Controller
     {
         private readonly ITraineeRepository traineeReprository;
@@ -19,7 +20,8 @@ namespace MVC_Krestine.Controllers
             traineeReprository = _traineeReprository;
             departmentRepository = _departmentRepository;
         }
-        [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+        //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
+        [Authorize]
         public IActionResult Index()
         {
             var trainees = traineeReprository.GetAll();
