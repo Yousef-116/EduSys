@@ -91,7 +91,7 @@
                                 @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
                                 {
                                     <a class="btn btn-light btn-sm position-absolute top-0 end-0 m-3 shadow-sm rounded-circle d-flex align-items-center justify-content-center"
-                                        style="width: 35px; height: 35px;" asp-controller="instructor" asp-action="Edite"
+                                        style="width: 35px; height: 35px;" asp-controller="instructor" asp-action="Edit"
                                         asp-route-id="@instructor.Id" title="Edit">
                                         <i class="bi bi-pencil-square text-primary"></i>
                                     </a>

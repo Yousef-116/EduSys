@@ -12,26 +12,26 @@ namespace MVC_Krestine.Controllers
     [Authorize]
     public class TraineeController : Controller
     {
-        private readonly ITraineeRepository traineeReprository;
+        private readonly ITraineeRepository traineeRepository;
         private readonly IDepartmentRepository departmentRepository;
 
-        public TraineeController(ITraineeRepository _traineeReprository, IDepartmentRepository _departmentRepository)
+        public TraineeController(ITraineeRepository _traineeRepository, IDepartmentRepository _departmentRepository)
         {
-            traineeReprository = _traineeReprository;
+            traineeRepository = _traineeRepository;
             departmentRepository = _departmentRepository;
         }
         //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         [Authorize]
         public IActionResult Index()
         {
-            var trainees = traineeReprository.GetAll();
+            var trainees = traineeRepository.GetAll();
             return View("Trainees", trainees);
         }
 
         [Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
         public IActionResult Details(int id)
         {
-            var traineeDetails = traineeReprository.GetDetails(id);
+            var traineeDetails = traineeRepository.GetDetails(id);
             if (traineeDetails == null)
             {
                 return NotFound();
@@ -68,8 +68,8 @@ namespace MVC_Krestine.Controllers
         {
             if (ModelState.IsValid)
             {
-                traineeReprository.Add(trainee);
-                traineeReprository.Save();
+                traineeRepository.Add(trainee);
+                traineeRepository.Save();
 
                 return RedirectToAction("Index");
             }
@@ -100,9 +100,9 @@ namespace MVC_Krestine.Controllers
         }
 
         [Authorize(Roles = "Manager,Admin")]
-        public IActionResult Edite(int id)
+        public IActionResult Edit(int id)
         {
-            var trainee = traineeReprository.GetById(id);
+            var trainee = traineeRepository.GetById(id);
             if (trainee == null)
                 return NotFound();
 
@@ -111,18 +111,18 @@ namespace MVC_Krestine.Controllers
              "Id",
              "Name"
          );
-            return View("EditeTrainne", trainee);
+            return View("EditTrainee", trainee);
         }
 
         [Authorize(Roles = "Manager,Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult SaveEdite(int id, Trainee trainee)
+        public IActionResult SaveEdit(int id, Trainee trainee)
         {
             if (ModelState.IsValid)
             {
-                traineeReprository.Update(trainee);
-                traineeReprository.Save();
+                traineeRepository.Update(trainee);
+                traineeRepository.Save();
                 return RedirectToAction("Index");
             }
             else
@@ -148,7 +148,7 @@ namespace MVC_Krestine.Controllers
                 trainee?.DepartmentId
             );
 
-            return View("EditeTrainne", trainee);
+            return View("EditTrainee", trainee);
         }
 
         [Authorize(Roles = "Manager,Admin")]
@@ -157,8 +157,8 @@ namespace MVC_Krestine.Controllers
         public IActionResult Delete(int id)
         {
 
-            traineeReprository.Delete(id);
-            traineeReprository.Save();
+            traineeRepository.Delete(id);
+            traineeRepository.Save();
             return RedirectToAction("Index");
         }
 

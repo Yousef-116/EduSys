@@ -82,7 +82,7 @@ namespace MVC_Krestine.Controllers
         }
 
         [Authorize(Roles = "Manager,Admin")]
-        public IActionResult Edite(int id)
+        public IActionResult Edit(int id)
         {
             var instructor = _db.Instructors.Find(id);
             // if (trainee == null)
@@ -98,14 +98,14 @@ namespace MVC_Krestine.Controllers
              "Title"
         );
 
-            return View("EditeInstructor", instructor);
+            return View("EditInstructor", instructor);
         }
 
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Manager,Admin")]
-        public IActionResult SaveEdite(int id, Instructor instructor)
+        public IActionResult SaveEdit(int id, Instructor instructor)
         {
             instructor.Id = id;
             //if (ModelState.IsValid)
@@ -148,7 +148,7 @@ namespace MVC_Krestine.Controllers
                 instructor?.CourseId
             );
 
-            return View("EditeInstructor", instructor);
+            return View("EditInstructor", instructor);
         }
 
         [HttpPost]

@@ -36,9 +36,8 @@
                                 <a asp-action="Index" class="btn-close" aria-label="Close"></a>
                             </div>
 
-                            <form asp-action="SaveEdite" asp-controller="Trainee" asp-route-id="@Model.Id"
-                                method="post">
-                                @* Hidden Id input is crucial for SaveEdite to work properly *@
+                            <form asp-action="SaveEdit" asp-controller="Trainee" asp-route-id="@Model.Id" method="post">
+                                @* Hidden Id input is crucial for SaveEdit to work properly *@
                                 <input type="hidden" asp-for="Id" />
 
                                 <div class="row">

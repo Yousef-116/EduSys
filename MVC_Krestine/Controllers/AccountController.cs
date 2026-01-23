@@ -71,18 +71,18 @@ namespace MVC_Krestine.Controllers
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> _1SaveLogin(LoginUserViewModel userlogin)
+        public async Task<IActionResult> _1SaveLogin(LoginUserViewModel UserLogin)
         {
             if (ModelState.IsValid)
             {
 
                 ApplicationUser? user =
-                    await userManager.FindByNameAsync(userName: userlogin.UserName!);
+                    await userManager.FindByNameAsync(userName: UserLogin.UserName!);
 
 
                 if (user != null)
                 {
-                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password!);
+                    bool found = await userManager.CheckPasswordAsync(user, UserLogin.Password!);
                     if (found)
                     {
                         List<Claim> userClaims = new List<Claim>
@@ -92,9 +92,9 @@ namespace MVC_Krestine.Controllers
                             new Claim("UserAddress", user.Address ?? "")
                         };
 
-                        //await signInManager.SignInAsync(user, isPersistent: userlogin.RememberMe);
-                        await signInManager.SignInWithClaimsAsync(user, isPersistent: userlogin.RememberMe, userClaims);
-                        return RedirectToAction("Index", "Department");
+                        //await signInManager.SignInAsync(user, isPersistent: UserLogin.RememberMe);
+                        await signInManager.SignInWithClaimsAsync(user, isPersistent: UserLogin.RememberMe, userClaims);
+                        return RedirectToAction("Index", "Home");
                     }
                     else
                     {
@@ -107,21 +107,21 @@ namespace MVC_Krestine.Controllers
                 }
 
             }
-            return View("Login", userlogin);
+            return View("Login", UserLogin);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SaveLogin(LoginUserViewModel userlogin)
+        public async Task<IActionResult> SaveLogin(LoginUserViewModel UserLogin)
         {
             if (ModelState.IsValid)
             {
 
-                ApplicationUser? user = await userManager.FindByNameAsync(userlogin.UserName!);
+                ApplicationUser? user = await userManager.FindByNameAsync(UserLogin.UserName!);
 
 
                 if (user != null)
                 {
-                    bool found = await userManager.CheckPasswordAsync(user, userlogin.Password!);
+                    bool found = await userManager.CheckPasswordAsync(user, UserLogin.Password!);
                     if (found)
                     {
                         // Generate a unique tab identifier
@@ -134,10 +134,10 @@ namespace MVC_Krestine.Controllers
                 };
 
                         await signInManager.SignInWithClaimsAsync(user,
-                            isPersistent: userlogin.RememberMe,
+                            isPersistent: UserLogin.RememberMe,
                             userClaims);
 
-                        return RedirectToAction("Index", "Department");
+                        return RedirectToAction("Index", "Home");
                     }
                     else
                     {
@@ -149,7 +149,7 @@ namespace MVC_Krestine.Controllers
                     ModelState.AddModelError(string.Empty, "User not found.");
                 }
             }
-            return View("Login", userlogin);
+            return View("Login", UserLogin);
         }
         public async Task<IActionResult> _1Logout() // Make it async Task
         {

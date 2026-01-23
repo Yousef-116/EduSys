@@ -168,7 +168,7 @@ namespace MVC_Krestine.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<string>("discription")
+                    b.Property<string>("description")
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");

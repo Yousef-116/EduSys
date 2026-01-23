@@ -36,18 +36,16 @@ public class TraineeRepository : ITraineeRepository
         if (trainee == null)
             throw new KeyNotFoundException("Trainee not found");
 
-
-        // Fetch results - .ToList() will return an empty list, not null, 
-        // but we ensure it matches the ViewModel property name exactly.
+        // Fetch results with null checks
         var courseResults = context.CrsResults
             .Where(tc => tc.TraineeId == id)
             .Select(tc => new TraineeCourseResultViewModel
             {
                 CourseResultsId = tc.Id,
-                CourseTitle = tc.Course!.Title,
+                CourseTitle = tc.Course != null ? tc.Course.Title : "N/A", // Handle null Course
                 TraineeDegree = tc.Degree,
-                MinDegree = tc.Course.MinDegree,
-                TotalDegree = tc.Course.Degree
+                MinDegree = tc.Course != null ? tc.Course.MinDegree : 0, // Handle null Course
+                TotalDegree = tc.Course != null ? tc.Course.Degree : 0   // Handle null Course
             }).ToList();
 
         return new TraineeDetailsViewModel
@@ -58,10 +56,9 @@ public class TraineeRepository : ITraineeRepository
             Address = trainee.Address,
             ImageUrl = trainee.ImageUrl,
             DepartmentName = trainee.Department?.Name ?? "N/A",
-            CourseResults = courseResults // Ensure this name matches your View
+            CourseResults = courseResults
         };
     }
-
     public void Update(Trainee trainee)
     {
         context.Trainees.Update(trainee);

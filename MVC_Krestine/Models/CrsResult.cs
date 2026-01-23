@@ -8,16 +8,16 @@ public class CrsResult
 {
     public int Id { get; set; }
 
-    [Required]
+    // [Range(1, 100, ErrorMessage = "Degree must be between 1 and 100")]
+    [Required(ErrorMessage = "Degree is required")]
     [LessThanCourseDegree]
     public int Degree { get; set; }
 
-    // --------------------------- Key Relations --------------------------
-    //[ForeignKey("Course")]
-    public int? CourseId { get; set; }
+    [Required(ErrorMessage = "Course selection is required")]
+    public int CourseId { get; set; }
     public Course? Course { get; set; }
 
-    //[ForeignKey("Trainee")]
-    public int? TraineeId { get; set; }
+    [Required(ErrorMessage = "Trainee is required")]
+    public int TraineeId { get; set; }
     public Trainee? Trainee { get; set; }
 }

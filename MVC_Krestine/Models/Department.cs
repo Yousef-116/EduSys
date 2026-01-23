@@ -7,7 +7,7 @@ public class Department
 {
     public int Id { get; set; }
 
-    public string? discription { get; set; }
+    public string? description { get; set; }
     [Required]
     [UniqueValue]
     [MaxLength(50)]

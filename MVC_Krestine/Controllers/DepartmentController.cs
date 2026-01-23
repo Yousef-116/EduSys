@@ -80,7 +80,7 @@ namespace MVC_Krestine.Controllers
             {
                 return NotFound();
             }
-            return View("EditeDept", dept);
+            return View("EditDept", dept);
         }
 
         [HttpPost]
@@ -95,7 +95,7 @@ namespace MVC_Krestine.Controllers
                 departmentRepository.Save();
                 return RedirectToAction(nameof(Index));
             }
-            return View("EditeDept", dept);
+            return View("EditDept", dept);
         }
 
         [HttpPost]

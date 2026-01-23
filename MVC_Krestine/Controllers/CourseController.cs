@@ -89,7 +89,7 @@ namespace MVC_Krestine.Controllers
             {
                 return NotFound();
             }
-            return View("EditeCourse", course);
+            return View("EditCourse", course);
         }
 
         [HttpPost]
@@ -111,7 +111,7 @@ namespace MVC_Krestine.Controllers
                 "Id",
                 "Name"
             );
-            return View("EditeCourse", course);
+            return View("EditCourse", course);
         }
 
         [HttpPost]
