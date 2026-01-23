@@ -1,49 +1,40 @@
+// MVC_Krestine/Controllers/InstructorController.cs
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using MVC_Krestine.Models;
+using MVC_Krestine.Repository;
+using System;
 
 namespace MVC_Krestine.Controllers
 {
-    //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
     [Authorize]
     public class InstructorController : Controller
     {
-        private readonly ItiContext _db;
+        private readonly IInstructorRepository _instructorRepository;
+        private readonly IDepartmentRepository _departmentRepository;
+        private readonly ICourseRepository _courseRepository;
 
-        public InstructorController(ItiContext db)
+        public InstructorController(
+            IInstructorRepository instructorRepository,
+            IDepartmentRepository departmentRepository,
+            ICourseRepository courseRepository)
         {
-            _db = db;
+            _instructorRepository = instructorRepository;
+            _departmentRepository = departmentRepository;
+            _courseRepository = courseRepository;
         }
 
-        //[Authorize(Roles = "Instructor,Trainee,Manager,Admin")]
-        [Authorize]
         public IActionResult Index()
         {
-            var instructors = _db.Instructors
-                .Include(i => i.Department)
-                .Include(i => i.Course)
-                .ToList();
-
+            var instructors = _instructorRepository.GetAllWithDetails();
             return View("instructors", instructors);
         }
 
         [Authorize(Roles = "Manager,Admin")]
         public IActionResult AddInstructor()
         {
-            // Populate Dropdowns
-            ViewBag.Departments = new SelectList(
-                _db.Departments,
-                "Id",
-                "Name"
-            );
-            ViewBag.Courses = new SelectList(
-                _db.Courses,
-                "Id",
-                "Title"
-            );
-
+            PopulateDropdowns();
             return View("AddInstructor");
         }
 
@@ -54,100 +45,74 @@ namespace MVC_Krestine.Controllers
         {
             if (ModelState.IsValid)
             {
-                System.Console.WriteLine("=====================Adding new instructor: " + instructor.Name);
-                _db.Instructors.Add(instructor);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
+                try
+                {
+                    _instructorRepository.Add(instructor);
+                    return RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", $"Error saving instructor: {ex.Message}");
+                    LogError("SaveData", ex);
+                }
             }
             else
             {
-                foreach (var modelStateKey in ModelState.Keys)
-                {
-                    var modelStateVal = ModelState[modelStateKey];
-                    if (modelStateVal != null)
-                    {
-                        foreach (var error in modelStateVal.Errors)
-                        {
-                            Console.WriteLine("!!!!!!!!!!!!!!" + error.ErrorMessage);
-                        }
-                    }
-                }
+                LogValidationErrors();
             }
 
-            // If validation fails, repopulate dropdowns and return the view
-            ViewBag.Departments = new SelectList(_db.Departments, "Id", "Name", instructor.DepartmentId);
-            ViewBag.Courses = new SelectList(_db.Courses, "Id", "Title", instructor.CourseId);
-
+            PopulateDropdowns(instructor.DepartmentId, instructor.CourseId);
             return View("AddInstructor", instructor);
         }
 
         [Authorize(Roles = "Manager,Admin")]
         public IActionResult Edit(int id)
         {
-            var instructor = _db.Instructors.Find(id);
-            // if (trainee == null)
+            var instructor = _instructorRepository.GetById(id);
 
-            ViewBag.Departments = new SelectList(
-             _db.Departments,
-             "Id",
-             "Name"
-         );
-            ViewBag.Courses = new SelectList(
-             _db.Courses,
-             "Id",
-             "Title"
-        );
+            if (instructor == null)
+            {
+                return NotFound();
+            }
 
+            PopulateDropdowns(instructor.DepartmentId, instructor.CourseId);
             return View("EditInstructor", instructor);
         }
-
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Manager,Admin")]
         public IActionResult SaveEdit(int id, Instructor instructor)
         {
-            instructor.Id = id;
-            //if (ModelState.IsValid)
-            //if (trainee != null && !string.IsNullOrEmpty(trainee.Name) && !string.IsNullOrEmpty(trainee.Address) && trainee.DepartmentId != 0)
+            if (id != instructor.Id)
+            {
+                return BadRequest();
+            }
+
             if (ModelState.IsValid)
             {
-                // ID is auto-generated by DB
-                //_db.Trainees.Add(trainee);
-                System.Console.WriteLine("=====================Editing trainee with ID: " + instructor.Id);
-                _db.Instructors.Update(instructor);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
+                try
+                {
+                    _instructorRepository.Update(instructor);
+                    return RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    if (!_instructorRepository.InstructorExists(id))
+                    {
+                        return NotFound();
+                    }
+
+                    ModelState.AddModelError("", $"Error updating instructor: {ex.Message}");
+                    LogError("SaveEdit", ex);
+                }
             }
             else
             {
-                foreach (var modelStateKey in ModelState.Keys)
-                {
-                    var modelStateVal = ModelState[modelStateKey];
-                    if (modelStateVal != null)
-                    {
-                        foreach (var error in modelStateVal.Errors)
-                        {
-                            Console.WriteLine(error.ErrorMessage);
-                        }
-                    }
-
-                }
+                LogValidationErrors();
             }
 
-            ViewBag.Departments = new SelectList(
-                _db.Departments,
-                "Id",
-                "Name",
-                instructor?.DepartmentId
-            );
-            ViewBag.Courses = new SelectList(
-                _db.Courses,
-                "Id",
-                "Title",
-                instructor?.CourseId
-            );
-
+            PopulateDropdowns(instructor.DepartmentId, instructor.CourseId);
             return View("EditInstructor", instructor);
         }
 
@@ -156,16 +121,66 @@ namespace MVC_Krestine.Controllers
         [Authorize(Roles = "Manager,Admin")]
         public IActionResult Delete(int id)
         {
-            var instructor = _db.Instructors.Find(id);
+            var instructor = _instructorRepository.GetById(id);
 
             if (instructor == null)
+            {
                 return NotFound();
+            }
 
-            _db.Instructors.Remove(instructor);
-            _db.SaveChanges();
-
-            return RedirectToAction("Index");
+            try
+            {
+                _instructorRepository.Delete(id);
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error deleting instructor: {ex.Message}");
+                LogError("Delete", ex);
+                return RedirectToAction("Index");
+            }
         }
 
+        // Helper Methods
+        private void PopulateDropdowns(int? departmentId = null, int? courseId = null)
+        {
+            ViewBag.Departments = new SelectList(
+                _departmentRepository.GetAll(),
+                "Id",
+                "Name",
+                departmentId
+            );
+
+            ViewBag.Courses = new SelectList(
+                _courseRepository.GetAll(),
+                "Id",
+                "Title",
+                courseId
+            );
+        }
+
+        private void LogValidationErrors()
+        {
+            foreach (var modelStateKey in ModelState.Keys)
+            {
+                var modelStateVal = ModelState[modelStateKey];
+                if (modelStateVal != null)
+                {
+                    foreach (var error in modelStateVal.Errors)
+                    {
+                        Console.WriteLine($"Validation Error - {modelStateKey}: {error.ErrorMessage}");
+                    }
+                }
+            }
+        }
+
+        private void LogError(string methodName, Exception ex)
+        {
+            Console.WriteLine($"Error in {methodName}: {ex.Message}");
+            Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+
+
+            // _logger.LogError(ex, "Error in {MethodName}", methodName);
+        }
     }
 }
