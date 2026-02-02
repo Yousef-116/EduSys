@@ -107,3 +107,4 @@ EduSys is a **full-featured Education Management System** built with **ASP.NET M
 ![Courses](MVC_Krestine/wwwroot/screenshots/Courses.png)
 ![Trainee](MVC_Krestine/wwwroot/screenshots/trainee-profile.png)
 ![Trainees](MVC_Krestine/wwwroot/screenshots/trainees.png)
+![Edit and Add Forms](MVC_Krestine/wwwroot/screenshots/Edit.png)
